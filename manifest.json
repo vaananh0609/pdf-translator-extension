@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "PDF Translator",
+  "version": "1.0",
+  "description": "Dịch song song file PDF trong Edge",
+  "permissions": ["scripting", "storage", "activeTab", "webNavigation"],
+  "host_permissions": [
+    "*://*/*.pdf*",
+    "*://*/*.PDF*",
+    "file:///*",
+    "http://localhost:*/*",
+    "http://127.0.0.1:*/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "ui/popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "lib/pdf.worker.min.js", 
+        "viewer/viewer.html", 
+        "viewer/viewer.js", 
+        "viewer/viewer.css", 
+        "viewer/modules/state.js",
+        "viewer/modules/fonts.js",
+        "viewer/modules/pdf-renderer.js",
+        "viewer/modules/ocr.js",
+        "viewer/modules/text-extractor.js",
+        "viewer/modules/image-extractor.js",
+        "viewer/modules/paragraph-translator.js",
+        "viewer/modules/translation.js",
+        "viewer/modules/translation-renderer.js",
+        "viewer/modules/pdf-export.js",
+        "viewer/modules/ui-handlers.js"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

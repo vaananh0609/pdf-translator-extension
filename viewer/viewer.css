@@ -1,0 +1,599 @@
+/* PDF Translator Viewer CSS - Clean Version */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f5f5f5;
+}
+
+/* 🎨 IMPROVED TOOLBAR STYLING */
+#toolbar {
+    background: linear-gradient(135deg, #0078d4 0%, #005a9e 100%);
+    color: white;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+    z-index: 100;
+}
+
+#toolbar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.05);
+    pointer-events: none;
+}
+
+#toolbar h1 {
+    font-size: 20px;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    letter-spacing: 0.5px;
+}
+
+/* 🎨 IMPROVED CONTROLS STYLING */
+#controls {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* 🎨 IMPROVED LANGUAGE CONTROLS */
+
+.language-controls, .display-mode-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.1);
+    padding: 8px 16px;
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.language-controls label, .display-mode-controls label {
+    font-weight: 600;
+    color: rgba(255,255,255,0.95);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.language-controls select, .display-mode-controls select {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    background: rgba(255,255,255,0.95);
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 120px;
+}
+.language-controls select:hover, .display-mode-controls select:hover {
+    background: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.language-controls select:focus, .display-mode-controls select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+}
+
+/* 🎨 RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    #toolbar {
+        padding: 10px 16px;
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    #toolbar h1 {
+        font-size: 18px;
+    }
+    
+    #controls {
+        gap: 16px;
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .language-controls, .display-mode-controls {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+#controls button {
+    background: white;
+    color: #0078d4;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+#controls button:hover {
+    background: #f0f0f0;
+}
+
+#controls button.primary-action {
+    background: #f0f0f0;
+    color: #000000;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#controls button.primary-action:hover {
+    background: #0078d4;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+}
+
+#controls button.primary-action:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Main content */
+#splitContainer {
+    flex: 1;
+    display: flex;
+    height: calc(100vh - 60px);
+}
+
+.pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#pdfViewer {
+    border-right: 1px solid #ddd;
+    background: white;
+}
+
+#translatePane {
+    background: #fafafa;
+}
+
+.pane h3 {
+    background: #f8f9fa;
+    padding: 15px 20px;
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+    border-bottom: 1px solid #dee2e6;
+}
+
+/* PDF content */
+#pdfCanvas {
+    padding: 20px;
+    text-align: center;
+    overflow-y: auto;
+    height: 100%;
+    max-height: calc(100vh - 120px);
+}
+
+.pdf-page-container {
+    margin-bottom: 30px;
+    page-break-after: always;
+    text-align: center; /* Center page labels and content */
+}
+
+.pdf-page {
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.page-label {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+    font-weight: 600;
+    background: #f8f9fa;
+    padding: 8px 12px;
+    border-radius: 4px;
+    display: inline-block;
+    text-align: center; /* Center text within label */
+}
+
+/* Translation content */
+#translationContent {
+    padding: 20px;
+    overflow-y: auto;
+    height: 100%;
+    max-height: calc(100vh - 120px);
+    /* Force scrollable container to prevent all pages visible at once */
+}
+
+.raw-text-page {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    /* Ensure each page has minimum height */
+    min-height: 200px;
+}
+
+.lazy-hidden {
+    opacity: 0.3;
+    font-style: italic;
+    color: #999;
+}
+
+.lazy-hidden::before {
+    content: "📄 ";
+    font-size: 14px;
+}
+
+.lazy-hidden::after {
+    content: " (scroll to translate)";
+    font-size: 12px;
+    color: #666;
+}
+
+.pending-translation {
+    color: #ff8c00;
+    font-style: italic;
+    padding: 10px;
+    background: #fff8dc;
+    border-left: 3px solid #ff8c00;
+    border-radius: 4px;
+}
+
+.pending-translation::before {
+    content: "⏳ ";
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.translating {
+    color: #0078d4;
+    font-style: italic;
+    padding: 10px;
+    background: #f0f8ff;
+    border-left: 3px solid #0078d4;
+    border-radius: 4px;
+}
+
+.translated-text {
+    background: #f8fff8;
+    border-left: 3px solid #28a745;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.page-header {
+    background: #f0f8ff;
+    color: #0078d4;
+    padding: 8px 15px;
+    margin: 0 0 10px 0;
+    font-weight: 600;
+    font-size: 14px;
+    border-bottom: 1px solid #ddd;
+}
+
+.raw-text {
+    background: #fff;
+    padding: 15px;
+    line-height: 1.6;
+    color: #333;
+    font-size: 14px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    border-radius: 4px;
+    border: 1px solid #e0e0e0;
+}
+
+.original-text {
+    color: #666 !important;
+    font-style: italic;
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+.translated-text {
+    color: #333;
+    font-weight: 500;
+}
+
+/* Loading and error states */
+.loading {
+    text-align: center;
+    padding: 50px;
+    font-size: 16px;
+    color: #6c757d;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin: 20px;
+}
+
+.error {
+    text-align: center;
+    padding: 30px;
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 8px;
+    margin: 20px;
+}
+
+.error h3 {
+    margin-bottom: 15px;
+    color: #721c24;
+}
+
+.error p {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* Display Modes */
+.display-original-only #pdfViewer {
+    flex: 1;
+    display: flex;
+}
+
+.display-original-only #translatePane {
+    display: none;
+}
+
+.display-side-by-side #pdfViewer,
+.display-side-by-side #translatePane {
+    flex: 1;
+    display: flex;
+}
+
+.display-translation-only #pdfViewer {
+    display: none;
+}
+
+.display-translation-only #translatePane {
+    flex: 1;
+    display: flex;
+}
+
+/* 🎯 WEEK 3: FORMAT PRESERVATION STYLES */
+
+/* Format-preserved page container */
+.format-preserved-page {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e0e0e0;
+    min-height: 300px;
+}
+
+.format-preserved-page .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.content-types {
+    font-size: 18px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Format container with background and overlay */
+.format-container {
+    position: relative;
+    width: 100%;
+    min-height: 400px;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+/* Background layer with PDF image */
+.background-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center top;
+    opacity: 0; /* 🔄 COMPLETELY HIDDEN by default */
+    z-index: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* 🎯 FORCE HIDE ORIGINAL TEXT: When translation is active */
+.format-preserved-page.translation-active .background-layer {
+    opacity: 0 !important; /* Force hidden when translating */
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+.format-preserved-page.translation-active canvas {
+    opacity: 0 !important; /* Force hide canvas elements */
+    visibility: hidden !important;
+}
+
+.format-preserved-page.translation-active .textLayer {
+    display: none !important; /* Force hide PDF.js text layer */
+    visibility: hidden !important;
+}
+
+/* Only show background on hover when NOT translating */
+.format-container:hover .background-layer:not(.format-preserved-page.translation-active *) {
+    opacity: 0.15;
+}
+
+/* Translation overlay with positioned text */
+.translation-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Simple translation fallback */
+.simple-translation {
+    background: rgba(255, 255, 255, 0.95) !important;
+    padding: 20px !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(3px) !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1) !important;
+    font-family: 'Segoe UI', Arial, sans-serif !important;
+    line-height: 1.8 !important;
+    font-size: 15px !important;
+    color: #333 !important;
+    border: 1px solid rgba(0,0,0,0.05) !important;
+}
+
+/* 🎯 FORMAT-PRESERVING OVERLAY STYLING */
+.format-preserving-overlay {
+    pointer-events: none;
+}
+
+.format-preserving-overlay .positioned-translation-text {
+    pointer-events: auto;
+    transition: opacity 0.2s ease;
+    text-shadow: none;
+    border: none !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    color: #2c3e50 !important;
+    border-radius: 2px !important;
+    padding: 1px 3px !important;
+    box-shadow: none !important;
+}
+
+.format-preserving-overlay .positioned-translation-text.heading {
+    font-weight: bold !important;
+    color: #2c3e50 !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+}
+
+.format-preserving-overlay .positioned-translation-text.caption {
+    font-style: italic !important;
+    color: #666 !important;
+    background: rgba(255, 255, 255, 0.8) !important;
+}
+
+.format-preserving-overlay .positioned-translation-text.body {
+    color: #2c3e50 !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+}
+
+.format-preserving-overlay .positioned-translation-text:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.95) !important;
+    z-index: 15 !important;
+}
+
+/* 🎯 NATURAL POSITIONED TEXT STYLING */
+.positioned-translation-text {
+    transition: none;
+    cursor: text;
+    text-shadow: none;
+    border: none;
+    background: transparent;
+    z-index: 2;
+    font-weight: inherit;
+    line-height: inherit;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+}
+
+.positioned-translation-text:hover {
+    /* Subtle highlight only on hover */
+    background: rgba(173, 216, 230, 0.2);
+    border-radius: 2px;
+}
+
+/* Loading state for format preservation */
+.format-container .translating {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 120, 212, 0.9);
+    color: white;
+    padding: 20px 30px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    box-shadow: 0 4px 20px rgba(0, 120, 212, 0.3);
+    backdrop-filter: blur(5px);
+    animation: formatPulse 2s infinite;
+}
+
+@keyframes formatPulse {
+    0%, 100% { 
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.9;
+    }
+    50% { 
+        transform: translate(-50%, -50%) scale(1.05);
+        opacity: 1;
+    }
+}
+
+/* Format preservation lazy loading */
+.format-container.lazy-hidden {
+    opacity: 0.4;
+    background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+}
+
+.format-container.lazy-hidden::before {
+    content: "🎨 Scroll to render format-preserved translation";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #6c757d;
+    font-size: 14px;
+    font-style: italic;
+    text-align: center;
+    z-index: 3;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}

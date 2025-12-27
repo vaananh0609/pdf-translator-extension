@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Translator Viewer</title>
+    <link rel="stylesheet" href="viewer.css">
+    <script src="../config/api.js"></script>
+    <script src="../lib/pdf.min.js"></script>
+    <script src="../lib/konva.min.js"></script>
+    <!-- Load modules in order -->
+    <script src="modules/state.js"></script>
+    <script src="modules/fonts.js"></script>
+    <script src="modules/pdf-renderer.js"></script>
+    <script src="modules/text-extractor.js"></script>
+    <script src="modules/image-extractor.js"></script>
+    <script src="modules/ocr.js"></script>
+    <script src="modules/paragraph-translator.js"></script>
+    <script src="modules/translation.js"></script>
+    <script src="modules/translation-renderer.js"></script>
+    <script src="modules/pdf-export.js"></script>
+    <script src="modules/ui-handlers.js"></script>
+</head>
+<body>
+    <div id="toolbar">
+        <h1>PDF Translator</h1>
+        <div id="controls">
+            <div class="language-controls">
+                <label for="sourceLanguage">From:</label>
+                <select id="sourceLanguage">
+                    <option value="auto">Auto Detect</option>
+                    <option value="en">English</option>
+                    <option value="zh">Chinese</option>
+                    <option value="ja">Japanese</option>
+                    <option value="ko">Korean</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="es">Spanish</option>
+                    <option value="ru">Russian</option>
+                </select>
+                
+                <label for="targetLanguage">To:</label>
+                <select id="targetLanguage">
+                    <option value="vi" selected>Vietnamese</option>
+                    <option value="en">English</option>
+                    <option value="zh">Chinese</option>
+                    <option value="ja">Japanese</option>
+                    <option value="ko">Korean</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="es">Spanish</option>
+                    <option value="ru">Russian</option>
+                </select>
+            </div>
+            
+            <div class="display-mode-controls">
+                <label for="displayMode">Display Mode:</label>
+                <select id="displayMode">
+                    <option value="side-by-side" selected>Side-by-side</option>
+                    <option value="original-only">Original only</option>
+                    <option value="translation-only">Translation only</option>
+                </select>
+            </div>
+
+            <button id="downloadTranslatedPdf" class="primary-action">
+                📥 Tải bản dịch
+            </button>
+        </div>
+    </div>
+
+    <div id="splitContainer">
+        <!-- PDF Viewer (bên trái) -->
+        <div id="pdfViewer" class="pane">
+            <h3>Original PDF</h3>
+            <div id="pdfCanvas"></div>
+        </div>
+
+        <!-- Translation Pane (bên phải) -->
+        <div id="translatePane" class="pane">
+            <h3>Translation</h3>
+            <div id="translationContent">
+                <p>Translation will show here</p>
+                <p>PDF content will be analyzed and translated to your selected language.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="viewer.js"></script>
+</body>
+</html>

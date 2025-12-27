@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Translator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="icon-container">
+            <div class="pdf-icon">📄</div>
+            <div class="translate-icon">🔄</div>
+        </div>
+        
+        <h1>PDF Translator</h1>
+        
+        <p class="description">Dịch PDF nhanh chóng ngay trên trình duyệt của bạn.</p>
+
+        <div class="settings">
+            <label class="field">
+                <span class="label">Microsoft Translator Key</span>
+                <input id="msTranslatorKey" class="input" type="password" autocomplete="off" placeholder="Paste your subscription key" />
+            </label>
+
+            <label class="field">
+                <span class="label">Region</span>
+                <input id="msTranslatorRegion" class="input" type="text" autocomplete="off" placeholder="e.g. southeastasia" />
+            </label>
+
+            <div id="status" class="status" aria-live="polite"></div>
+        </div>
+        
+        <button id="saveBtn" class="btn">Lưu cấu hình</button>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>
