@@ -13,6 +13,12 @@ Extension dịch song song PDF trong Edge/Chrome.
 
 Cấu hình được lưu trong `chrome.storage.local` (chỉ trên máy của bạn), không nằm trong source code.
 
+## Open local PDFs (file://)
+Với PDF nằm trên máy (URL kiểu `file:///...`), bạn cần bật thêm quyền:
+- Mở `edge://extensions` (hoặc `chrome://extensions`)
+- Tìm **PDF Translator**
+- Bật **Allow access to file URLs**
+
 ## OCR backend (optional)
 Repo có kèm `ocr.py` (Flask) để OCR khi cần.
 
@@ -31,3 +37,4 @@ Optional env:
 ## Permissions
 - Extension cần `host_permissions` cho các URL dạng `*.pdf*` để inject nút mở viewer.
 - OCR gọi tới `http://localhost:5000` / `http://127.0.0.1:5000`.
+
